@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Kryptic logo">
+  <defs>
+    <linearGradient id="kryptic-blue" x1="7" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78b4ff"/>
+      <stop offset="1" stop-color="#3474dc"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="46" height="46" rx="14" fill="#102542" stroke="#5988c8" stroke-width="1.5"/>
+  <path d="M12 9v30M13 24 35 9M13 24l22 15" fill="none" stroke="url(#kryptic-blue)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="27" cy="24" r="4.7" fill="#eef6ff" stroke="#102542" stroke-width="1.2"/>
+  <path d="M27 28.3v5" stroke="#eef6ff" stroke-linecap="round" stroke-width="3"/>
+</svg>
