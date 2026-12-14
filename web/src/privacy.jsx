@@ -27,14 +27,18 @@ const sections = [
   {
     title: 'Browser extension',
     content: <>
-      <p>The Chromium extension runs on websites where you sign in. It reads visible login fields when needed to find a matching saved login, detect a signup or password change, or offer to save a login you entered yourself. Candidate credentials are handled by the extension locally while you review them. They are added to your encrypted vault only after you choose to save. Autofill happens only after you select a saved login.</p>
+      <p>The Chromium extension runs on websites where you sign in. It reads the current site's hostname locally to match saved passwords, and reads relevant visible form fields to detect sign-in, signup, or password-change activity. It does not build or send a browsing history. Candidate credentials are handled by the extension locally while you review them. They are added to your encrypted vault only after you choose to save. Autofill happens only after you select a saved login.</p>
       <p>The extension stores its connection token in extension storage and keeps the unlocked vault in browser session storage. You can sign out or revoke a connected extension from Kryptic's Account security settings. The extension locks after 15 minutes of inactivity or when the browser session ends.</p>
     </>
   },
   {
+    title: 'Chrome Web Store data use',
+    content: <p>Information handled by the Kryptic browser extension is used only to provide its disclosed password-management purpose. Kryptic does not sell extension user data, use it for advertising, or use it for unrelated purposes. Transfers to Kryptic's API and database provider are limited to account connection and syncing the encrypted vault. Kryptic's use and transfer of Chrome extension user data complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+  },
+  {
     title: 'Service providers and website requests',
     content: <>
-      <p>Kryptic uses MongoDB to store account records and encrypted vault data, Resend to deliver sign-in emails, and OpenAI only when you choose AI-assisted import mapping. The website loads the Inter font from Google Fonts, which may receive normal connection information such as your IP address and browser details when the font is requested.</p>
+      <p>Kryptic uses MongoDB to store account records and encrypted vault data, Resend to deliver sign-in emails, and OpenAI only when you choose AI-assisted import mapping. When the app or extension connects to Kryptic's API, the API host and network providers can receive your IP address and technical request information to deliver and protect the service. The current application code does not store IP addresses in your account record. The website also loads the Inter font from Google Fonts, which may receive connection information such as your IP address and browser details when the font is requested.</p>
       <p>These providers process information to deliver their services. Their own privacy and retention terms apply to information they receive. Kryptic does not control those providers' systems.</p>
     </>
   },
