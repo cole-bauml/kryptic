@@ -1,5 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import PrivacyPage from './privacy.jsx';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, Code2, Fingerprint, Github, KeyRound, Laptop, LockKeyhole, Mail, Menu, Search, ShieldCheck, Smartphone, X } from 'lucide-react';
 import './styles.css';
 const WebApp = React.lazy(() => import('./app.jsx'));
@@ -60,8 +61,9 @@ function App() {
 
       <section className="about-section" id="about"><div className="section-shell"><div className="about-grid"><div className="availability"><SectionIndex n="03">Available now</SectionIndex><h2>Use Kryptic on the web<br/>and in Chromium browsers.</h2><p>Open the vault in a modern browser or add the extension to Chrome, Edge, Brave, and other Chromium browsers.</p><div className="coming-chip"><Smartphone size={17}/><span><b>Mobile app coming soon</b><small>There is no mobile app yet.</small></span></div></div><div className="open-source-card"><span className="opensource-icon"><Code2 size={23}/></span><span className="feature-label">COMMUNITY DEVELOPED</span><h2>Free and open source.</h2><p>Read the code, use Kryptic for free, or help improve it. Self-hosting is planned, but is not available yet.</p><a className="button button-secondary" href="https://github.com/cole-bauml/kryptic" target="_blank" rel="noreferrer"><Github size={15}/> View Kryptic on GitHub <ArrowUpRight size={14}/></a></div></div></div></section>
     </main>
-    <footer className="site-footer"><div className="section-shell"><Wordmark/><span>Completely free. Open source. No subscription.</span><a className="footer-up" href="#top">Back to top ↑</a></div></footer>
+    <footer className="site-footer"><div className="section-shell"><Wordmark/><span>Completely free. Open source. No subscription.</span><a className="footer-privacy" href="/privacy">Privacy Policy</a><a className="footer-up" href="#top">Back to top ↑</a></div></footer>
   </div>;
 }
 
-createRoot(document.getElementById('root')).render(location.pathname.startsWith('/app') ? <React.Suspense fallback={<div className="loading-screen">Loading Kryptic…</div>}><WebApp/></React.Suspense> : <App/>);
+const route = location.pathname.replace(/\/$/, '') || '/';
+createRoot(document.getElementById('root')).render(route === '/privacy' ? <PrivacyPage/> : route.startsWith('/app') ? <React.Suspense fallback={<div className="loading-screen">Loading Kryptic…</div>}><WebApp/></React.Suspense> : <App/>);
