@@ -1,5 +1,8 @@
 (() => {
   if (!['http:', 'https:'].includes(location.protocol)) return;
+  const pageHost = location.hostname.toLowerCase();
+  const isKrypticPage = ['krypticvault.app', 'kryptic.app'].some(domain => pageHost === domain || pageHost.endsWith(`.${domain}`))
+    || (['localhost', '127.0.0.1'].includes(pageHost) && location.port === '5173');
 
   const host = document.createElement('div');
   host.style.cssText = 'all:initial;position:fixed!important;right:18px!important;bottom:18px!important;z-index:2147483647!important;width:400px!important;max-width:calc(100vw - 36px)!important;font-family:Inter,system-ui,-apple-system,sans-serif!important;font-size:14px!important;line-height:1.45!important;color:#edf4ff!important';
@@ -96,6 +99,7 @@
   }
 
   function ensureButtons() {
+    if (isKrypticPage) return;
     if (!toolbarButton) {
       toolbarButton = document.createElement('button'); toolbarButton.type = 'button';
       const mark = document.createElement('img'); mark.src = chrome.runtime.getURL('icons/kryptic-32.png'); mark.alt = ''; mark.style.cssText = 'width:30px;height:30px;object-fit:contain;flex:none;display:block';
@@ -219,6 +223,7 @@
     });
   }
   document.addEventListener('submit', event => {
+    if (isKrypticPage) return;
     const form = event.target;
     const isSignup = isNewAccountForm(form);
     if (!isSignup && !isLoginForm(form)) return;
@@ -229,6 +234,7 @@
   }, true);
 
   function recoverPendingSave() {
+    if (isKrypticPage) return;
     chrome.runtime.sendMessage({ type: 'PENDING_FOR_SITE', hostname: location.hostname }, response => {
       if (!chrome.runtime.lastError && response?.pending) promptToSave(response.pending);
     });
@@ -240,6 +246,8 @@
       window.postMessage({ source: 'kryptic-extension', type: 'PAIR_RESULT', nonce, ok: Boolean(response?.ok) }, location.origin);
     });
   });
-  ensureButtons(); recoverPendingSave();
-  new MutationObserver(ensureButtons).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'autocomplete', 'name', 'id'] });
+  if (!isKrypticPage) {
+    ensureButtons(); recoverPendingSave();
+    new MutationObserver(ensureButtons).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'autocomplete', 'name', 'id'] });
+  }
 })();
