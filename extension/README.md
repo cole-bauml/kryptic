@@ -5,7 +5,7 @@ This folder is a Manifest V3 extension that loads directly in Chrome, Chromium, 
 ## Install locally
 
 1. Start the Kryptic web app and server.
-2. For local development, keep `is_local_dev = true` in `config.js`. Before using the `krypticvault.app` deployment, set it to `false` here and in the web and server config files. Keep all three flags aligned.
+2. For local development, keep `is_local_dev = true` in `config.js`. The production web app is `https://krypticvault.app`; API requests go to `https://api.krypticvault.app`. Before using production, set it to `false` here and in the web and server config files. Keep all three flags aligned.
 3. Open `chrome://extensions` (or the equivalent extensions page in your browser).
 4. Turn on **Developer mode**, choose **Load unpacked**, and select this `extension` folder.
 5. The extension opens Kryptic. Sign into the website, unlock your vault, then choose **Authorize this extension**.

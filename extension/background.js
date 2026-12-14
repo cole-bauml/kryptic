@@ -5,7 +5,7 @@ const unb64 = text => Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll(
 const api = async (path, options = {}) => {
   const { token } = await chrome.storage.local.get(['token']);
   if (!token) throw new Error('Connect this browser to your Kryptic account first.');
-  const apiOrigin = KRYPTIC_WEB_ORIGIN.replace(/\/$/, '');
+  const apiOrigin = KRYPTIC_API_ORIGIN.replace(/\/$/, '');
   const response = await fetch(`${apiOrigin}/api/extensions${path}`, { ...options, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(options.headers || {}) } });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) { if (response.status === 401) { await chrome.storage.local.remove(['token', 'apiOrigin']); await clearUnlocked(); } throw new Error(body.error || 'Kryptic request failed.'); }
@@ -64,15 +64,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   (async () => {
     try {
       if (message.type === 'PAIR_CODE') {
-        const expectedOrigin = new URL(message.apiOrigin).origin;
+        const expectedOrigin = new URL(message.webOrigin).origin;
         const senderUrl = new URL(sender.url);
         if (expectedOrigin !== new URL(KRYPTIC_WEB_ORIGIN).origin) throw new Error('This extension is configured for a different Kryptic environment.');
         const { pendingNonce } = await chrome.storage.session.get('pendingNonce');
         if (!pendingNonce || message.nonce !== pendingNonce || senderUrl.origin !== expectedOrigin || senderUrl.pathname !== '/app' || senderUrl.searchParams.get('nonce') !== pendingNonce || senderUrl.searchParams.get('extension') !== 'connect' || typeof message.code !== 'string' || message.code.length > 80) throw new Error('Pairing confirmation did not match this browser tab.');
-        const response = await fetch(`${expectedOrigin}/api/extensions/pair/redeem`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: message.code, label: 'Chromium browser' }) });
+        const response = await fetch(`${KRYPTIC_API_ORIGIN.replace(/\/$/, '')}/api/extensions/pair/redeem`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: message.code, label: 'Chromium browser' }) });
         const pairResult = await response.json().catch(() => ({}));
         if (!response.ok || typeof pairResult.token !== 'string') throw new Error(pairResult.error || 'Could not connect this browser.');
-        await chrome.storage.local.set({ token: pairResult.token, apiOrigin: KRYPTIC_WEB_ORIGIN.replace(/\/$/, '') });
+        await chrome.storage.local.set({ token: pairResult.token, apiOrigin: KRYPTIC_API_ORIGIN.replace(/\/$/, '') });
         await chrome.storage.session.remove('pendingNonce');
         sendResponse({ ok: true }); return;
       }

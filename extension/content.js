@@ -236,7 +236,7 @@
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== window || event.data?.source !== 'kryptic-web' || event.data?.type !== 'PAIR_CODE') return;
     const params = new URLSearchParams(location.search); const nonce = params.get('nonce'); if (!nonce || event.data.nonce !== nonce) return;
-    chrome.runtime.sendMessage({ type: 'PAIR_CODE', nonce, code: event.data.code, apiOrigin: event.data.apiOrigin }, response => {
+    chrome.runtime.sendMessage({ type: 'PAIR_CODE', nonce, code: event.data.code, webOrigin: event.data.webOrigin }, response => {
       window.postMessage({ source: 'kryptic-extension', type: 'PAIR_RESULT', nonce, ok: Boolean(response?.ok) }, location.origin);
     });
   });
