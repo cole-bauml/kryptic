@@ -27,7 +27,7 @@ const sections = [
   {
     title: 'Browser extension',
     content: <>
-      <p>The Chromium extension runs on websites where you sign in. It reads the current site's hostname locally to match saved passwords, and reads relevant visible form fields to detect sign-in, signup, or password-change activity. It does not build or send a browsing history. Candidate credentials are handled by the extension locally while you review them. They are added to your encrypted vault only after you choose to save. Autofill happens only after you select a saved login.</p>
+      <p>The Chrome extension runs on websites where you sign in. It reads the current site's hostname locally to match saved passwords, and reads relevant visible form fields to detect sign-in, signup, or password-change activity. It does not build or send a browsing history. Candidate credentials are handled by the extension locally while you review them. They are added to your encrypted vault only after you choose to save. Autofill happens only after you select a saved login.</p>
       <p>The extension stores its connection token in extension storage and keeps the unlocked vault in browser session storage. You can sign out or revoke a connected extension from Kryptic's Account security settings. The extension locks after 15 minutes of inactivity or when the browser session ends.</p>
     </>
   },
