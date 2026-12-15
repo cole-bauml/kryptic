@@ -37,3 +37,5 @@
 @media(max-width:600px){.privacy-main{width:calc(100% - 38px);padding:48px 0 60px}.privacy-lede{font-size:15px}.privacy-summary{padding:15px;margin:27px 0 37px}.privacy-sections{gap:26px}.privacy-sections h2{font-size:20px}.privacy-sections p{font-size:13px;line-height:1.8}.privacy-contact{align-items:flex-start}.privacy-footer{gap:13px;font-size:9px}.site-footer .footer-privacy{margin-left:0}.site-footer>.section-shell{gap:12px}}
 
 .onboarding-install-link{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}.onboarding-install-link svg:last-child{margin-left:auto}
+.extension-store-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:3px 0 4px;padding:11px 14px;font-size:11px;text-decoration:none}
+.extension-store-link svg{flex:none}
